@@ -97,7 +97,7 @@
   (let [no0-vecs (vec (drop-while zero? vecs))
         count-no0 (count no0-vecs)]
     (if (and (seq no0-vecs) (every? number? no0-vecs))
-      (vec (map-indexed #(* (- count-no0 %1 1) %2) (butlast no0-vecs)))
+      (vec (map-indexed #(* %2 (- count-no0 %1 1)) (butlast no0-vecs)))
       :invalid-input)))
 
 (defn integrate [vecs] ; 다항함수 적분. 2x + 2 -> x^2 + 2x, 3x^2 -> x^3 (적분상수 C는 파싱 과정의 불편함 줄이기 위해 미구현.) 

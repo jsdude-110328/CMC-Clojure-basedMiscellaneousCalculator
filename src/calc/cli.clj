@@ -92,7 +92,7 @@
 
 (defn temp-print! [vecs]
   (if (>= (count vecs) 3)
-    (let [temp-type (get funs/temp-map (map str/lower-case (subvec vecs 1 3)))
+    (let [temp-type (get funs/temp-map (vec (map str/lower-case (subvec vecs 1 3))))
           temp (some-> (get vecs 3) (parse-double))]
       (if (and temp-type temp)
         (output! vecs (str (temp-type temp)))
