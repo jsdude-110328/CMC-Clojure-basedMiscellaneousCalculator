@@ -70,15 +70,21 @@
       (output! (take 4 vecs) second-num))))
 
 (defn differ-integ-print! [vecs func] ; differ는 미분, integ는 적분. 편한 입력 위해 단순화.
-  (if (>= (count vecs) 2)
-    (let [raw-input (some->> (subvec vecs 1) (str/join " "))
+  (if (>= (count vecs) 3)
+    (let [raw-input (some->> (subvec vecs 2) (str/join " "))
           func-vec (try
                      (edn/read-string raw-input)
                      (catch Exception _ nil))]
       (if (vector? func-vec)
         (let [final-answer (func func-vec)]
           (if (not= final-answer :invalid-input)
-            (output! vecs (str final-answer))
+            (if-let [loop-amount (some-> (get vecs 1) (parse-long))]
+              (loop [k loop-amount
+                     ans func-vec]
+                (if (zero? k)
+                  (output! vecs (str ans))
+                  (recur (dec k) (func ans))))
+              (println "Please enter how many times it should be repeated."))
             (println "Enter a valid polynomical function.")))
         (println "Enter a valid function vector.")))
     (println "Enter a valid command, which is differ/integ [].")))
