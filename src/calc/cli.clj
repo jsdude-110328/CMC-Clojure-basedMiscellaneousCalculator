@@ -89,6 +89,15 @@
         (println "Enter a valid function vector.")))
     (println "Enter a valid command, which is differ/integ [].")))
 
+(defn temp-print! [vecs]
+  (if (>= (count vecs) 3)
+    (let [temp-type (get funs/temp-map (map str/lower-case (subvec vecs 1 3)))
+          temp (some-> (get vecs 3) (parse-double))]
+      (if (and temp-type temp)
+        (output! vecs (str (temp-type temp)))
+        (println "Enter a valid temperature type and temperature.")))
+    (println "Enter a valid command.")))
+
 (defn history-print! [vecs]
   (let [index (some-> (get vecs 1) (parse-long))
         history @rec/history-atom]

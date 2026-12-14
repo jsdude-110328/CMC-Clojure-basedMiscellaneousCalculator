@@ -20,10 +20,13 @@ base n k l: Convert a k-base number n to an l-base number.
  
 differ/integ k [polynomic-function] : Differentiate/Integrate the entered function for k times.
 For the function, input only the coefficients, starting from the term with the highest power.
- 
+
+temp first-type second-type n : Converts between Celsius, Fahrenheit, and absolute temperature.
+
 history n : Prints the history. You don't have to input n, but it will print all the history.
 del n : Deletes the history. You don't have to input n, but it will delete all the history.
 ans : You can use the keyword 'ans' to use the former number while inputting command. Remember to enter single quotation marks while using 'ans'!
+
 q : Ends the program.") ; help 입력 시 출력
 
 (def command-map 
@@ -43,6 +46,8 @@ q : Ends the program.") ; help 입력 시 출력
 
    "differ" #(cli/differ-integ-print! % funs/differ)
    "integ" #(cli/differ-integ-print! % funs/integrate)
+
+   "temp" cli/temp-print!
    
    "history" cli/history-print!
    "delete" cli/history-delete!})
