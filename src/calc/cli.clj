@@ -30,7 +30,7 @@
   (let [key-size (some-> (get vecs 1) parse-long #{1024 2048})
         message (some-> (get vecs 2) parse-long)]
     (if (and key-size message (<= 0 message key-size))
-      (output! (take 3 vecs) (str (func key-size message)))
+      (output! (subvec vecs 0 3) (str (func key-size message)))
       (println "Enter a valid command. Please check your public key and message.")))) ; RSA 관련 기능 출력 함수
 
 (defn str-print! [vecs]
@@ -58,7 +58,7 @@
   (let [number (parse-long (get vecs 1))
         final-ans (funs/prime? number)]
     (cond
-      (boolean? final-ans) (output! (take 2 vecs) (str final-ans))
+      (boolean? final-ans) (output! (subvec vecs 0 2) (str final-ans))
       (= final-ans :too-small) (println "Enter an integer which is bigger than 1.")
       (= final-ans :not-an-int) (println "Enter an integer."))))
 
@@ -81,13 +81,14 @@
             (if-let [loop-amount (some-> (get vecs 1) (parse-long))]
               (loop [k loop-amount
                      ans func-vec]
-                (if (zero? k)
-                  (output! vecs (str ans))
-                  (recur (dec k) (func ans))))
+                (cond
+                  (pos? k) (recur (dec k) (func ans))
+                  (zero? k) (output! vecs (str ans))
+                  (neg? k) (println "Enter a valid repeating number.")))
               (println "Please enter how many times it should be repeated."))
             (println "Enter a valid polynomical function.")))
         (println "Enter a valid function vector.")))
-    (println "Enter a valid command, which is differ/integ [].")))
+    (println "Enter a valid command, which is differ/integ n [].")))
 
 (defn temp-print! [vecs]
   (if (>= (count vecs) 3)
