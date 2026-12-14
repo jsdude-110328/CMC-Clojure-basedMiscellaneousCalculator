@@ -104,9 +104,9 @@
         history @rec/history-atom]
     (cond
       (empty? history) (println "There is no history yet.")
-      (nil? (get vecs 1)) (doseq [item history] (println item))
+      (nil? (get vecs 1)) (do (println "\n") (doseq [[idx item] (map-indexed vector history)] (println (str (inc idx) ": " item))))
       (not (pos-int? index)) (println "Index must be a positive integer.")
-      :else (doseq [item (take index history)] (println item)))))
+      :else (do (println "\n") (doseq [[idx item] (map-indexed vector (take index history))] (println (str (inc idx) ": " item)))))))
 
 (defn history-delete! [vecs]
   (let [index (some-> (get vecs 1) (parse-long))
