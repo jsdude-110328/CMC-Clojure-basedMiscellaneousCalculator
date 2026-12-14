@@ -24,7 +24,7 @@ For the function, input only the coefficients, starting from the term with the h
 temp first-type second-type n : Converts between Celsius, Fahrenheit, and absolute temperature.
 
 history n : Prints the history. You don't have to input n, but it will print all the history.
-del n : Deletes the history. You don't have to input n, but it will delete all the history.
+delete n : Deletes the history. You don't have to input n, but it will delete all the history.
 ans : You can use the keyword 'ans' to use the former number while inputting command. Remember to enter single quotation marks while using 'ans'!
 
 q : Ends the program.") ; help 입력 시 출력
