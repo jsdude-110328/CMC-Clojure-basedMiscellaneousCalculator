@@ -18,7 +18,7 @@ gcd/lcm (multiple numbers) : Calculates GCD/LCM of inputted numbers.
 prime n : Check if n is a prime number.
 base n k l: Convert a k-base number n to an l-base number.
  
-differ/integ [polynomic-function] : Differentiate/Integrate the entered function.
+differ/integ k [polynomic-function] : Differentiate/Integrate the entered function for k times.
 For the function, input only the coefficients, starting from the term with the highest power.
  
 history n : Prints the history. You don't have to input n, but it will print all the history.
@@ -60,7 +60,12 @@ q : Ends the program.") ; help 입력 시 출력
                         (str/split #"\s+"))
             answer (mapv #(if (and (= % "'ans'") former-one) former-one %) raw-answer)
             cmd-str (str/lower-case (first answer))
-            cmd-fn (get command-map cmd-str)] 
+            cmd-fn (get command-map cmd-str)
+
+            history-length (count @rec/history-atom)
+            ran-num (rand)] ; ran-num은 history가 너무 길 경우 삭제 권유용으로 출력. 
+        (when (and (> history-length 100) (> ran-num 0.9))
+          (println "It is recommended to delete your history to make the program faster."))
         (cond
           cmd-fn (do (cmd-fn answer) (recur)) 
           (= cmd-str "") (recur)
