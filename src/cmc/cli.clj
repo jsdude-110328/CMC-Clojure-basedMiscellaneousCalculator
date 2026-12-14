@@ -1,6 +1,6 @@
-(ns calc.cli
-  (:require [calc.funs :as funs]
-            [calc.record :as rec]
+(ns cmc.cli
+  (:require [cmc.funs :as funs]
+            [cmc.record :as rec]
             [clojure.edn :as edn]
             [clojure.string :as str]))
 

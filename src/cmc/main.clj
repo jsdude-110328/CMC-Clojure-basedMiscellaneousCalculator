@@ -1,6 +1,6 @@
-(ns calc.main
-  (:require [calc.funs :as funs]
-            [calc.cli :as cli]
+(ns cmc.main
+  (:require [cmc.funs :as funs]
+            [cmc.cli :as cli]
             [calc.record :as rec]
             [clojure.string :as str])
   (:gen-class))

@@ -1,4 +1,4 @@
-(ns calc.funs
+(ns cmc.funs
   (:require [clojure.math :as math]
             [clojure.string :as str]))
 
